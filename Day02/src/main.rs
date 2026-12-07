@@ -17,8 +17,7 @@ fn find_robot_distance(positions: String) -> u32 {
         for _current in 0..move_commands.len() {
             let pos = move_commands.pop_front().unwrap();
             if pos == command {
-                distance_moved = distance_moved + index;
-                println!("Index: {}, Move: {}        ", index, distance_moved);
+                distance_moved += index;
                 index = 1;
                 move_commands.push_back(pos);
                 break;
@@ -39,7 +38,7 @@ fn find_robot_distance_from_file(filename: &str) -> u32 {
 
 fn rearrange_for_max_distance(positions: String) -> String {
     let mut command_count = HashMap::new();
-    let move_commands = VecDeque::from(['r', 'v', 'b', 'g', 'y', 'o']);
+    let move_commands = ['r', 'v', 'b', 'g', 'y', 'o'];
 
     for command in positions.chars() {
         command_count
@@ -58,7 +57,6 @@ fn rearrange_for_max_distance(positions: String) -> String {
         }
     }
 
-    println!("{}", rearranged_commands);
     rearranged_commands
 }
 
